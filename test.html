@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF Base64 Test</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+    textarea { width: 100%; height: 160px; }
+    input[type="text"] { width: 100%; }
+    .controls { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Test PDF Base64 Endpoint</h1>
+  <p>Endpoint: <code>POST /api/generate-pdf</code> (server must be running at <span id="serverUrl">http://localhost:3000</span>)</p>
+
+  <label for="server">Server base URL</label>
+  <input id="server" type="text" value="http://localhost:3000" />
+
+  <label for="payload">JSON payload to send (example)</label>
+  <textarea id="payload">{
+  "cnpj": "12.345.678/0001-91",
+  "empresaAnalisada": "Minha Empresa",
+  "assunto": "Teste de geração",
+  "cabecalho": {
+    "titulo": "Relatório de Teste",
+    "subtitulo": "Hello World PDF",
+    "cnpj": "12.345.678/0001-91",
+    "scoreRisco": 42,
+    "dataRelatorio": "2025-10-30"
+  }
+}</textarea>
+
+  <div class="controls">
+    <button id="send">Send and download PDF</button>
+    <button id="open">Open PDF in new tab</button>
+    <span id="status"></span>
+  </div>
+
+  <script>
+    function base64ToBlob(base64, mime) {
+      const byteChars = atob(base64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      return new Blob([byteArray], { type: mime });
+    }
+
+    async function callEndpoint(serverUrl) {
+      const res = await fetch(serverUrl + '/api/generate-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error('HTTP ' + res.status + ': ' + text);
+      }
+
+      return res.json();
+    }
+
+    document.getElementById('send').addEventListener('click', async () => {
+      const server = document.getElementById('server').value.replace(/\/$/, '');
+      document.getElementById('serverUrl').textContent = server;
+      let payload;
+
+      try {
+        payload = JSON.parse(document.getElementById('payload').value);
+      } catch (err) {
+        alert('Invalid JSON payload: ' + err.message);
+        return;
+      }
+
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = 'Requesting...';
+
+      try {
+        const json = await callEndpoint(server, payload);
+        if (!json || !json.data || !json.data.base64) throw new Error('Invalid response format');
+
+        const base64 = json.data.base64;
+        const blob = base64ToBlob(base64, 'application/pdf');
+        const url = URL.createObjectURL(blob);
+
+        // Trigger download
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (json.data && json.data.filename) ? json.data.filename : 'relatorio.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        statusEl.textContent = 'Downloaded: ' + a.download;
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + err.message;
+        console.error(err);
+        alert('Error: ' + err.message);
+      }
+    });
+
+    document.getElementById('open').addEventListener('click', async () => {
+      const server = document.getElementById('server').value.replace(/\/$/, '');
+      let payload;
+      try {
+        payload = JSON.parse(document.getElementById('payload').value);
+      } catch (err) {
+        alert('Invalid JSON payload: ' + err.message);
+        return;
+      }
+
+      try {
+        const json = await callEndpoint(server, payload);
+        if (!json || !json.data || !json.data.base64) throw new Error('Invalid response format');
+
+        const base64 = json.data.base64;
+        const blob = base64ToBlob(base64, 'application/pdf');
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

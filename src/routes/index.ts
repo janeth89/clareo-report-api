@@ -8,7 +8,7 @@ const router = express.Router();
  * @desc    Genera un nuevo relatório em PDF
  * @access  Public
  */
-router.post('/generate', relatorioController.generatePDFBase64.bind(relatorioController));
+router.post('/generate-pdf', relatorioController.generatePDFBase64.bind(relatorioController));
 
 /**
  * @route   GET /api/health

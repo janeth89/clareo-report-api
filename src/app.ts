@@ -1,8 +1,9 @@
-import express, { Express, Request, Response, ErrorRequestHandler } from 'express';
+import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
+import dotenv from 'dotenv';
 
 import logger from './utils/logger.js';
 import routes from './routes/index.js';
@@ -42,6 +43,8 @@ const limiter = rateLimit({
 
 app.use('/api/', limiter);
 
+dotenv.config();
+
 // ============================================
 // MIDDLEWARES DE PARSEO Y COMPRESIÓN
 // ============================================
@@ -60,25 +63,7 @@ app.use(requestLogger);
 // RUTAS
 // ============================================
 
-// Ruta raíz
-app.get('/', (req, res) => {
-  res.json({
-    success: true,
-    message: 'API de Geração de Relatórios PDF',
-    version: process.env.APP_VERSION || '1.0',
-    endpoints: {
-      health: '/api/health',
-      generate: 'POST /api/relatorios/generate',
-      list: 'GET /api/relatorios/list',
-      download: 'GET /api/relatorios/download/:filename',
-      downloadBase64: 'POST /api/relatorios/generate-base64',
-    },
-    documentation: 'https://github.com/seu-usuario/relatorio-pdf-generator',
-  });
-});
-
 // Rutas de la API
-app.use('/api/relatorios', routes);
 app.use('/api', routes);
 
 // ============================================
