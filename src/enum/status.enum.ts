@@ -1,0 +1,7 @@
+export enum DueDiligenceStatusEnum {
+  LOADING = 'LOADING',
+  AWAITING = 'AWAITING',
+  ANALYSIS = 'ANALYSIS',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED'
+}

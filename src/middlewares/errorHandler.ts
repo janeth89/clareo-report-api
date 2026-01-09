@@ -1,4 +1,4 @@
-import express, { Express, Request, Response, ErrorRequestHandler } from 'express';
+import express, { ErrorRequestHandler } from 'express';
 import logger from '../utils/logger.js';
 
 /**
