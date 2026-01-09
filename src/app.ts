@@ -5,6 +5,7 @@ import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 
+import config from "./config/index.js";
 import logger from './utils/logger.js';
 import routes from './routes/index.js';
 
@@ -24,15 +25,12 @@ const app = express();
 app.use(helmet());
 
 // CORS - Configuración de origen cruzado
-app.use(cors({
-    origin: process.env.CORS_ORIGIN || '*',
-    credentials: true,
-  }));
+app.use(cors(config.cors));
 
 // Rate Limiting - Limitación de peticiones
 const limiter = rateLimit({
-  windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10),
-  max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100', 10),
+  windowMs: config.rateLimit.windowMs,
+  max: config.rateLimit.max,
   message: {
     success: false,
     message: 'Muitas requisições deste IP, por favor tente novamente mais tarde.',

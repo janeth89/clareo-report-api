@@ -19,18 +19,11 @@
   <input id="server" type="text" value="http://localhost:3000" />
 
   <label for="payload">JSON payload to send (example)</label>
-  <textarea id="payload">{
-  "cnpj": "12.345.678/0001-91",
-  "empresaAnalisada": "Minha Empresa",
-  "assunto": "Teste de geração",
-  "cabecalho": {
-    "titulo": "Relatório de Teste",
-    "subtitulo": "Hello World PDF",
-    "cnpj": "12.345.678/0001-91",
-    "scoreRisco": 42,
-    "dataRelatorio": "2025-10-30"
-  }
-}</textarea>
+  <textarea id="payload">
+    {
+      "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiZXhwIjoxNzY3OTgwNjEwfQ.Nkzy0Y1B_kJvSbk9Gxil-ZFEjuNr6cWpKJlmqeJmlpk02JDk2CTvaTKOD5GUlDxnwe_eYUug-y0-oG98Hhbzgw"
+    }
+  </textarea>
 
   <div class="controls">
     <button id="send">Send and download PDF</button>
@@ -49,10 +42,11 @@
       return new Blob([byteArray], { type: mime });
     }
 
-    async function callEndpoint(serverUrl) {
+    async function callEndpoint(serverUrl, payload) {
       const res = await fetch(serverUrl + '/api/generate-pdf', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
 
       if (!res.ok) {

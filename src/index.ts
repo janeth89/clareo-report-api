@@ -1,32 +1,27 @@
 import app from './app.js';
+import config from "./config/index.js";
 import logger from './utils/logger.js';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3000;
 
 const server = app.listen(PORT, () => {
   logger.info(`Servidor iniciado com sucesso`, {
     port: PORT,
-    environment: process.env.NODE_ENV || 'development',
-    version: process.env.APP_VERSION || '1.0',
+    environment: config.nodeEnv,
+    version: config.app.version,
   });
 
   logger.info('Configuração:', {
-    outputDir: process.env.PDF_OUTPUT_DIR || path.join(__dirname, '../../output'),
-    logsDir: process.env.LOGS_DIR || path.join(__dirname, '../../logs'),
+    outputDir: config.paths.output,
+    logsDir: config.paths.logs,
   });
 
   console.log(`
 ╔════════════════════════════════════════════════════════════╗
 ║                                                            ║
+║    📊 Sistema de Geração de Relatórios PDF                 ║
 ║                                                            ║
-║   📊 Sistema de Geração de Relatórios PDF                  ║
-║                                                            ║
-║   ✅ Servidor rodando em: http://localhost:${PORT}         ║
+║    ✅ Servidor rodando em: http://localhost:${PORT}        ║
 ║                                                            ║
 ╚════════════════════════════════════════════════════════════╝
   `);

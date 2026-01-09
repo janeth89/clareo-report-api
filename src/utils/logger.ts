@@ -1,15 +1,10 @@
 import winston from "winston";
+import config from '../config/index.js';
 import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const logDir = process.env.LOG_DIR || path.join(__dirname, "../../logs");
 
 // Asegurar que el directorio de logs existe
-if (!fs.existsSync(logDir)) {
-  fs.mkdirSync(logDir, { recursive: true });
+if (!fs.existsSync(config.paths.logs)) {
+  fs.mkdirSync(config.paths.logs, { recursive: true });
 }
 
 const logFormat = winston.format.combine(
@@ -32,20 +27,20 @@ const consoleFormat = winston.format.combine(
 );
 
 const logger = winston.createLogger({
-  level: process.env.LOG_LEVEL || "info",
+  level: config.logging.level,
   format: logFormat,
-  defaultMeta: { service: process.env.APP_NAME || "Risco Gerenciado" },
+  defaultMeta: { service: config.app.name },
   transports: [
     // Archivo de errores
     new winston.transports.File({
-      filename: `${logDir}/error.log`,
+      filename: `${config.paths.logs}/error.log`,
       level: "error",
       maxsize: 5242880, // 5MB
       maxFiles: 5,
     }),
     // Archivo combinado
     new winston.transports.File({
-      filename: `${logDir}/combined.log`,
+      filename: `${config.paths.logs}/combined.log`,
       maxsize: 5242880,
       maxFiles: 5,
     }),
@@ -53,7 +48,7 @@ const logger = winston.createLogger({
 });
 
 // En desarrollo, también logear a consola
-if ((process.env.NODE_ENV || "development") !== "production") {
+if (config.nodeEnv !== "production") {
   logger.add(
     new winston.transports.Console({
       format: consoleFormat,
