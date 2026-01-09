@@ -188,5 +188,8 @@
 {"level":"info","logsDir":"C:\\angular\\clareo-report-api\\logs","message":"Configuração:","outputDir":"C:\\angular\\clareo-report-api\\output","service":"Clareo","timestamp":"2026-01-09 13:46:20"}
 {"body":{"token":"eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiZXhwIjoxNzY3OTgwNjEwfQ.Nkzy0Y1B_kJvSbk9Gxil-ZFEjuNr6cWpKJlmqeJmlpk02JDk2CTvaTKOD5GUlDxnwe_eYUug-y0-oG98Hhbzgw"},"ip":"::1","level":"info","message":"Request received to generate PDF with base64 response","service":"Clareo","timestamp":"2026-01-09 13:46:24"}
 {"duration":"993ms","ip":"::1","level":"info","message":"HTTP Request","method":"POST","service":"Clareo","status":200,"timestamp":"2026-01-09 13:46:25","url":"/generate-pdf","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"}
+<<<<<<< HEAD
 {"body":{"token":"eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0IiwiZXhwIjoxNzY3OTgwNjEwfQ.Nkzy0Y1B_kJvSbk9Gxil-ZFEjuNr6cWpKJlmqeJmlpk02JDk2CTvaTKOD5GUlDxnwe_eYUug-y0-oG98Hhbzgw"},"ip":"::1","level":"info","message":"Request received to generate PDF with base64 response","service":"Clareo","timestamp":"2026-01-09 13:48:57"}
 {"duration":"754ms","ip":"::1","level":"info","message":"HTTP Request","method":"POST","service":"Clareo","status":200,"timestamp":"2026-01-09 13:48:57","url":"/generate-pdf","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"}
+=======
+>>>>>>> 8750b1d7fee59acdc4141308382244ac19d837f1
